@@ -29,3 +29,28 @@ async function fetchGifs() {
 
 // Run when script loads
 fetchGifs();
+
+// DOM elements
+const gifContainer = document.querySelector('#gif-container');
+const fetchBtn = document.querySelector('#fetch-gif-btn');
+
+// Event listener to display gifs when the button is clicked
+if (fetchBtn) {
+	fetchBtn.addEventListener('click', async (e) => {
+		// If images array is empty, ensure we have fetched data
+		if (!images.length) {
+			await fetchGifs();
+		}
+
+		// Clear container before adding new images
+		if (gifContainer) gifContainer.innerHTML = '';
+
+		// Add each image to the container
+		images.forEach(url => {
+			if (!gifContainer) return;
+			gifContainer.innerHTML += `<div class="col-3 mb-3"><img src="${url}" class="img-fluid" alt="gif"/></div>`;
+		});
+	});
+} else {
+	console.warn('Fetch button (#fetch-gif-btn) not found in DOM');
+}
